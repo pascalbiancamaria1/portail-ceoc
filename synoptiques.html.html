@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Synoptiques AEP &amp; EU</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--aep:#0A5C8A;--aep-l:#E3F2FB;--aep-m:#1E88C8;--eu:#0B6E4F;--eu-l:#E3F5EE;--eu-m:#1DB87F;--dk:#0D1B2A;--dk2:#162233;--dk3:#1E3048;--tx:#E8F0F7;--tx2:#8BA8C0;--bd:rgba(255,255,255,0.08);--cbg:rgba(255,255,255,0.04);--chv:rgba(255,255,255,0.08);--ac:#2FB8FF;--r:10px;--fn:"Barlow",sans-serif;--fc:"Barlow Condensed",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fn);background:var(--dk);color:var(--tx);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--dk2);border-bottom:1px solid var(--bd);padding:0 1.5rem;height:64px;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:200}
+.li{width:38px;height:38px;background:linear-gradient(135deg,var(--aep-m),var(--eu-m));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.lt{font-family:var(--fc);font-size:18px;font-weight:700;color:var(--tx);line-height:1.1;flex-shrink:0}
+.lt span{display:block;font-size:11px;font-weight:400;color:var(--tx2);letter-spacing:1px;text-transform:uppercase}
+.hs{flex:1;max-width:440px;position:relative}
+.hs input{width:100%;background:var(--dk3);border:1px solid var(--bd);border-radius:8px;padding:9px 16px 9px 40px;font-family:var(--fn);font-size:14px;color:var(--tx);outline:none;transition:border-color .2s}
+.hs input::placeholder{color:var(--tx2)}.hs input:focus{border-color:var(--ac)}
+.si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tx2);pointer-events:none;font-size:15px}
+.hright{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sp{background:var(--dk3);border:1px solid var(--bd);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--tx2)}
+.sp b{color:var(--tx);font-weight:600}
+.btn-export{display:flex;align-items:center;gap:6px;padding:6px 16px;background:transparent;border:1px solid var(--bd);border-radius:8px;font-family:var(--fn);font-size:13px;color:var(--tx2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-export:hover{background:var(--aep);border-color:var(--aep-m);color:#fff}
+.tabs{background:var(--dk2);border-bottom:1px solid var(--bd);padding:0 1.5rem;display:flex;align-items:center;gap:0}
+.tab{padding:12px 20px;font-family:var(--fn);font-size:14px;font-weight:500;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;display:flex;align-items:center;gap:7px}
+.tab:hover{color:var(--tx)}.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.fb{background:var(--dk2);border-bottom:1px solid var(--bd);padding:8px 1.5rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fl{font-size:11px;color:var(--tx2);text-transform:uppercase;letter-spacing:1px;flex-shrink:0}
+.fg{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:4px 12px;border-radius:20px;border:1px solid var(--bd);background:transparent;font-family:var(--fn);font-size:12px;color:var(--tx2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip:hover{background:var(--chv);color:var(--tx)}
+.aa{background:var(--dk3);border-color:var(--ac);color:var(--ac)}
+.ab{background:var(--aep);border-color:var(--aep-m);color:#fff}
+.ae{background:var(--eu);border-color:var(--eu-m);color:#fff}
+.sep{width:1px;height:16px;background:var(--bd);flex-shrink:0}
+.rb{padding:8px 1.5rem;font-size:13px;color:var(--tx2);border-bottom:1px solid var(--bd);display:none}
+.rb.on{display:block}.rb b{color:var(--ac)}
+#view-list{display:flex;flex-direction:column;flex:1}
+#view-map{display:none;flex:1;flex-direction:column}
+main{flex:1;padding:2rem;max-width:1400px;width:100%;margin:0 auto}
+.ns{margin-bottom:2.5rem}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.sb{font-family:var(--fc);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px}
+.sb.aep{background:var(--aep);color:#fff}.sb.eu{background:var(--eu);color:#fff}
+.st{font-family:var(--fc);font-size:20px;font-weight:600;color:var(--tx)}
+.sc{font-size:13px;color:var(--tx2);margin-left:auto}
+.cg{margin-bottom:1.25rem}
+.ch{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--dk3);border:1px solid var(--bd);border-radius:var(--r) var(--r) 0 0;cursor:pointer;user-select:none;transition:background .15s}
+.ch:hover{background:rgba(255,255,255,.07)}
+.cc{font-family:var(--fc);font-size:16px;font-weight:700;color:var(--ac);min-width:68px}
+.cn{font-size:15px;font-weight:500;color:var(--tx)}
+.nb{margin-left:auto;background:var(--dk2);border:1px solid var(--bd);border-radius:12px;padding:2px 10px;font-size:12px;color:var(--tx2);flex-shrink:0}
+.cv{color:var(--tx2);font-size:13px;transition:transform .2s;flex-shrink:0}
+.cg.col .cv{transform:rotate(-90deg)}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-top:none;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.cg.col .dg{display:none}
+.dc{background:var(--cbg);padding:14px 16px;display:flex;flex-direction:column;gap:8px;transition:background .15s}
+.dc:hover{background:var(--chv)}
+.dt{display:flex;align-items:flex-start;gap:10px}
+.di{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.di.aep{background:var(--aep-l)}.di.eu{background:var(--eu-l)}
+.dn{font-size:13px;font-weight:500;color:var(--tx);line-height:1.4;flex:1}
+.dm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dco{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:2px 8px;border-radius:4px}
+.dco.aep{background:rgba(10,92,138,.3);color:#7CCEFF}
+.dco.eu{background:rgba(11,110,79,.3);color:#4DDBA5}
+.dd{font-size:11px;color:var(--tx2);margin-left:auto}
+.da{display:flex;gap:6px;margin-top:2px}
+.db{flex:1;padding:7px 0;border-radius:6px;border:1px solid var(--bd);background:transparent;font-family:var(--fn);font-size:12px;color:var(--tx2);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.db.aep:hover{background:var(--aep);border-color:var(--aep-m);color:#fff}
+.db.eu:hover{background:var(--eu);border-color:var(--eu-m);color:#fff}
+.em{text-align:center;padding:4rem 2rem;color:var(--tx2)}
+.em .ei{font-size:48px;margin-bottom:1rem}
+.em h3{font-size:18px;color:var(--tx);margin-bottom:.5rem}
+#map{flex:1;min-height:calc(100vh - 180px)}
+.map-legend{padding:12px 1.5rem;background:var(--dk2);border-top:1px solid var(--bd);display:flex;align-items:center;gap:1.5rem;font-size:12px;color:var(--tx2)}
+.leg-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+.leg-aep{background:#1E88C8}.leg-eu{background:#1DB87F}.leg-both{background:linear-gradient(135deg,#1E88C8 50%,#1DB87F 50%)}
+.leaflet-popup-content-wrapper{background:var(--dk2);border:1px solid var(--bd);border-radius:10px;color:var(--tx);box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.leaflet-popup-tip{background:var(--dk2)}
+.pop-title{font-family:var(--fc);font-size:15px;font-weight:700;color:var(--tx);margin-bottom:8px}
+.pop-docs{display:flex;flex-direction:column;gap:5px;max-height:200px;overflow-y:auto}
+.pop-link{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:12px;color:var(--tx2);text-decoration:none;border:1px solid var(--bd);transition:all .15s}
+.pop-link:hover{background:var(--aep);color:#fff;border-color:var(--aep-m)}
+.pop-link.eu:hover{background:var(--eu);border-color:var(--eu-m)}
+.pop-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;flex-shrink:0}
+.pop-badge.aep{background:var(--aep);color:#fff}.pop-badge.eu{background:var(--eu);color:#fff}
+.gi{text-align:center;padding:1rem;font-size:11px;color:var(--tx2);border-top:1px solid var(--bd)}
+mark{background:rgba(47,184,255,.25);color:var(--ac);border-radius:2px;padding:0 2px}
+@media(max-width:640px){header{padding:0 1rem}.lt span,.sp{display:none}main{padding:1rem}.fb{padding:8px 1rem}.dg{grid-template-columns:1fr}.btn-export span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="li">💧</div>
+  <div class="lt">Synoptiques <span>AEP &amp; EU — Corse</span></div>
+  <div class="hs"><span class="si">🔍</span><input type="text" id="SI" placeholder="Commune, contrat, collectivité…" autocomplete="off"></div>
+  <div class="hright">
+    <div class="sp"><b id="sD">58</b>&nbsp;docs&nbsp;·&nbsp;<b id="sC">25</b>&nbsp;contrats</div>
+    <button class="btn-export" onclick="exportPDF()">📄 <span>Exporter le sommaire</span></button>
+  </div>
+</header>
+<div class="tabs">
+  <button class="tab on" id="tab-list" onclick="switchTab('list')">📋 <span>Liste</span></button>
+  <button class="tab" id="tab-map" onclick="switchTab('map')">🗺️ <span>Carte</span></button>
+</div>
+<div id="filters-bar" class="fb">
+  <span class="fl">Réseau</span>
+  <div class="fg" id="FR"><button class="chip aa" data-r="all">Tous</button><button class="chip" data-r="AEP">💧 AEP</button><button class="chip" data-r="EU">🚰 EU</button></div>
+  <div class="sep"></div>
+  <span class="fl">Contrat</span>
+  <div class="fg" id="FC"></div>
+</div>
+<div class="rb" id="RB"></div>
+<div id="view-list"><main id="MC"></main><div class="gi">Généré le 13/05/2026 — 58 synoptiques — Google Drive Veolia</div></div>
+<div id="view-map"><div id="map"></div><div class="map-legend"><span><span class="leg-dot leg-aep"></span>AEP</span><span><span class="leg-dot leg-eu"></span>EU</span><span><span class="leg-dot leg-both"></span>AEP + EU</span><span style="margin-left:auto;font-size:11px">Cliquez sur un marqueur pour accéder aux synoptiques</span></div></div>
+<script>
+var DATA=[{r:"AEP",c:"XK640",col:"CCSVT",com:"OLMETO",n:"Synoptique AEP CCSVT XK640 - OLMETO",url:"https://drive.google.com/file/d/1zvpTU3c_DP7vV2o2Uvvt5ClJFtSD4zSc/view",d:"Feb 2026",lat:41.7,lng:8.9167},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"SARTENE",n:"Synoptique AAEP CCSVT XK640 - SARTENE",url:"https://drive.google.com/file/d/1KydhTDk108yqHdlOUNEh_mI7iwKcGW_X/view",d:"Feb 2026",lat:41.6217,lng:8.9817},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"FOZZANO",n:"Synoptique AAEP CCSVT XK640 -  FOZZANO",url:"https://drive.google.com/file/d/1lo4xF9yrq4ssziqs49YR_7REgB9pEW3P/view",d:"Feb 2026",lat:41.6667,lng:9.0167},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"PROPRIANO",n:"Synoptique AAEP CCSVT XK640 - PROPRIANO",url:"https://drive.google.com/file/d/1ZTwR8ur91jCu73ASJFbAMN0kdhzAOsUx/view",d:"Feb 2026",lat:41.6833,lng:8.9},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"BELVEDERE",n:"Synoptique AAEP CCSVT XK640 - BELVEDERE",url:"https://drive.google.com/file/d/1pZZOkvYDXjBIVkJicCnHddUOEFzAwCWT/view",d:"Feb 2026",lat:41.6833,lng:9.0333},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"SANTA MARIA FIGANIELLA",n:"Synoptique AAEP CCSVT XK640 - SANTA MARIA FIGANIELLA",url:"https://drive.google.com/file/d/158oV1Jg2U9vOj4uPqLivOaLFdJdP6LQa/view",d:"Feb 2026",lat:41.65,lng:9},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"GRANACE",n:"Synoptique AAEP CCSVT XK640 - GRANACE",url:"https://drive.google.com/file/d/184jn9vFbekf6__IVRGYaWIythD-KZvYM/view",d:"Feb 2026",lat:41.6833,lng:9},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"ARBELLARA",n:"Synoptique AAEP CCSVT XK640 - ARBELLARA",url:"https://drive.google.com/file/d/1JphHLDap65wspNVQnPWwW_g4Y6ypIWKs/view",d:"Feb 2026",lat:41.65,lng:9.0167},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"FOCE",n:"Synoptique AAEP CCSVT XK640 - FOCE",url:"https://drive.google.com/file/d/19lhAvDh63IH7yZs-sVSrlM2xjN4kVG9B/view",d:"Feb 2026",lat:41.7,lng:9.0167},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"GROSSA",n:"Synoptique AAEP CCSVT XK640 - GROSSA",url:"https://drive.google.com/file/d/1yn-Xu9kXlQkKhcAINFGyuYkF6F4U0DY-/view",d:"Feb 2026",lat:41.65,lng:9.05},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"BURGU MARTINI",n:"Synoptique AAEP CCSVT XK640 - BURGU MARTINI",url:"https://drive.google.com/file/d/1bi5FaH51zTmKaFqhr6071tkK4PEqlDf7/view",d:"Feb 2026",lat:41.6667,lng:9.05},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"BILIA",n:"Synoptique AEP CCSVT XK640 - BILIA",url:"https://drive.google.com/file/d/1SCp4BE0wEKZyoaJFjrjoB17dzVjYWrym/view",d:"Feb 2026",lat:41.6167,lng:9},
+{r:"AEP",c:"XK640",col:"CCSVT",com:"GIUNCHETU",n:"Synotique AEP CCSVT XK640 - GIUNCHETU",url:"https://drive.google.com/file/d/1qCB-ijbWOQeJG61nKtWqAK-5iSMkwYrZ/view",d:"Feb 2026",lat:41.6333,lng:9.0333},
+{r:"AEP",c:"XK580",col:"SERRA DI FERRO",com:"SERRA DI FERRO",n:"Synoptique AEP Serra di Ferro - XK580",url:"https://drive.google.com/file/d/1NyQ0xZRzwYJQqzpB1SFOWv73LTNw_jSS/view",d:"Mar 2026",lat:41.7167,lng:8.8333},
+{r:"AEP",c:"XK010",col:"CAPA",com:"VILLANOVA",n:"Synoptique AEP CAPA - XK010-VILLANOVA",url:"https://drive.google.com/file/d/1mKyx_X4C9YBiGSxIT2GIT622wLE9qNzs/view",d:"May 2026",lat:41.9167,lng:8.7},
+{r:"AEP",c:"XK010",col:"CAPA",com:"VDM",n:"Synoptique AEP CAPA - XK010-VDM",url:"https://drive.google.com/file/d/1W1LsLae9jGIDO-Mbw2Z5rrY8-9DoOUsh/view",d:"May 2026",lat:41.9667,lng:8.6833},
+{r:"AEP",c:"XK010",col:"CAPA",com:"TAVACO",n:"Synoptique AEP CAPA - XK010-TAVACO",url:"https://drive.google.com/file/d/14lv9umjUWJae7SpponDSpg70DiPIz-V8/view",d:"May 2026",lat:41.9667,lng:8.7333},
+{r:"AEP",c:"XK010",col:"CAPA",com:"SARROLA",n:"Synoptique AEP CAPA - XK010-SARROLA",url:"https://drive.google.com/file/d/1Rse8J8CW2Moc_Y_HUiA58YCuVMKml8dY/view",d:"May 2026",lat:41.95,lng:8.6667},
+{r:"AEP",c:"XK010",col:"CAPA",com:"PERI",n:"Synoptique AEP CAPA - XK010-PERI",url:"https://drive.google.com/file/d/1K6CTnxj-nu9HfqPUKHVXaDqAQ4O72hLY/view",d:"May 2026",lat:41.9333,lng:8.7167},
+{r:"AEP",c:"XK010",col:"CAPA",com:"CUTTOLI",n:"Synoptique AEP CAPA - XK010-CUTTOLI",url:"https://drive.google.com/file/d/1aGuymHi7wM0QrKBkqdU1U8yzUIE_2rql/view",d:"May 2026",lat:41.9253,lng:8.7814},
+{r:"AEP",c:"XK010",col:"CAPA",com:"CAPA",n:"Synoptique AEP CAPA - XK010-AJACCIO simplifié",url:"https://drive.google.com/file/d/11CFzmqhq4dUWUjQ8D6_WKXZCG387DRGk/view",d:"May 2026",lat:41.9192,lng:8.7386},
+{r:"AEP",c:"XK010",col:"CAPA",com:"MEZZANA",n:"Synoptique AEP CAPA - XK010-MEZZANA",url:"https://drive.google.com/file/d/1JuxmU2SXoKUeLAM0JhCy2QyKqYm3AOWf/view",d:"May 2026",lat:41.9667,lng:8.6833},
+{r:"AEP",c:"XK010",col:"CAPA",com:"APPIETTO",n:"Synoptique AEP CAPA - XK010-APPIETTO",url:"https://drive.google.com/file/d/1z3dbmxJkAJ1tJYc1qnXFmkc0x1En2_Uu/view",d:"May 2026",lat:41.9856,lng:8.6897},
+{r:"AEP",c:"XK010",col:"CAPA",com:"AFA",n:"Synoptique AEP CAPA - XK010-AFA",url:"https://drive.google.com/file/d/1Jpay4-Ehq-79wdFcJxZjh3qqKDCBW9I0/view",d:"May 2026",lat:41.9897,lng:8.7742},
+{r:"AEP",c:"XK010",col:"CAPA",com:"ALATA",n:"Synoptique AEP CAPA - XK010-ALATA",url:"https://drive.google.com/file/d/1NPGlnsyY8HUaEK8avmsUJ-jKf7GRevLX/view",d:"May 2026",lat:41.9731,lng:8.7197},
+{r:"AEP",c:"XK530",col:"PIETROSELLA",com:"PIETROSELLA",n:"Synoptique AEP PIETROSELLA XK530",url:"https://drive.google.com/file/d/1f5puRc5Hhx5TcZOeRgbc6ZJsZpssxQ8w/view",d:"Feb 2026",lat:41.7833,lng:8.8333},
+{r:"AEP",c:"XK180",col:"SERRIERA",com:"SERRIERA",n:"Synoptique AEP - SERRIERA XK180 2025",url:"https://drive.google.com/file/d/1h3hC4mMdMRfF2d150oZJqecHNbqruivj/view",d:"Apr 2025",lat:42.2833,lng:8.65},
+{r:"AEP",c:"XK510",col:"SAINTE MARIE SICCHE",com:"SAINTE MARIE SICCHE",n:"Sypnotique AEP Sainte Marie Sicche XK520",url:"https://drive.google.com/file/d/1aWht98VPruiKr-GEsJ6ftaTg30S4-0lj/view",d:"Feb 2026",lat:41.85,lng:9},
+{r:"AEP",c:"XK560",col:"BASTELICACCIA",com:"BASTELICACCIA",n:"Synoptique AEP Bastelicaccia XK560",url:"https://drive.google.com/file/d/1-VUb8SIVJoGiEQQcmwHE8uRpHw4W4V_Z/view",d:"Feb 2026",lat:41.8667,lng:8.7833},
+{r:"AEP",c:"XK550",col:"ALBITRECCIA",com:"ALBITRECCIA",n:"Synoptique AEP ALBITRECCIA XK550",url:"https://drive.google.com/file/d/1yBc4MKHHoRQaWZAeNh1KxuC2l4K87me3/view",d:"Feb 2026",lat:41.8,lng:8.8667},
+{r:"AEP",c:"XK080",col:"TAVERA",com:"TAVERA",n:"Synoptique AEP TAVERA XK080",url:"https://drive.google.com/file/d/19jbVCo4AxyoybLm9PVgS4JjfvV-hicLO/view",d:"Dec 2025",lat:42.05,lng:8.9167},
+{r:"AEP",c:"XK030",col:"SIVOM RIVE SUD",com:"SIVOM RIVE SUD",n:"Synoptique AEP Rive Sud XK030 (sivom)",url:"https://drive.google.com/file/d/1Ul8WLLVYyOav_BhxrsaujTLdXa8f_4C-/view",d:"Dec 2025",lat:41.75,lng:8.9},
+{r:"AEP",c:"XK030",col:"SIVOM RIVE SUD",com:"SIVOM RIVE SUD",n:"Synoptique AEP Rive Sud XK030 (sivom+communaux)",url:"https://drive.google.com/file/d/1eb-SKkchGTONbYECLewAYj5ERoblBTD_/view",d:"Dec 2025",lat:41.75,lng:8.9},
+{r:"AEP",c:"XK030",col:"SIVOM RIVE SUD",com:"SIVOM RIVE SUD",n:"Synoptique AEP Rive Sud XK030 (complet)",url:"https://drive.google.com/file/d/11DUhE7ccfILn974DX4uNw4eSBoJpYN_-/view",d:"Dec 2025",lat:41.75,lng:8.9},
+{r:"AEP",c:"T5KB8",col:"PIANA",com:"PIANA",n:"Synoptique AEP Piana T5KB8",url:"https://drive.google.com/file/d/18xaArIUfi0yzZ8RKWN2sJxl4vBah5eDn/view",d:"Apr 2025",lat:42.2378,lng:8.6381},
+{r:"AEP",c:"XK110",col:"SIVOM CINARCA",com:"SIVOM CINARCA",n:"Synoptique AEP Sivom Cinarca XK110",url:"https://drive.google.com/file/d/12CeKXxmrwSKdiBgt3KwM7KCskKJ91PUG/view",d:"May 2025",lat:42.0833,lng:8.8333},
+{r:"AEP",c:"XK140",col:"VICO",com:"VICO",n:"Synoptique AEP Vico XK140",url:"https://drive.google.com/file/d/1-WrFvpmWIZXnzTu5JPHRlTBGolK-rZif/view",d:"Jun 2025",lat:42.1667,lng:8.8},
+{r:"AEP",c:"XK142",col:"CARGESE",com:"CARGESE",n:"Synoptique AEP Cargese XK142",url:"https://drive.google.com/file/d/1aenKssvg_Y5BQz8al-Eq2OWX7QOtzDzq/view",d:"May 2025",lat:42.1333,lng:8.5833},
+{r:"AEP",c:"T5KD9",col:"PARTINELLO",com:"PARTINELLO",n:"Synoptique AEP - PARTINELLO T5KD9 2025",url:"https://drive.google.com/file/d/199VZ3aXORRsWLyA3DxXLokyxaDbs5s7u/view",d:"Jan 2026",lat:42.2667,lng:8.6833},
+{r:"AEP",c:"XK120",col:"OTA PORTO",com:"OTA PORTO",n:"Synoptique AEP Ota Porto XK120",url:"https://drive.google.com/file/d/14AZoNqHKjzdMVp2ck_kJ3VcPkK5xjO5M/view",d:"May 2025",lat:42.25,lng:8.6833},
+{r:"AEP",c:"XK020",col:"COTI",com:"COTI",n:"Synoptique AEP Coti XK020",url:"https://drive.google.com/file/d/10VjlTufx8FG5n3PjoRS2pQdi-9ZLFu-w/view",d:"Dec 2025",lat:41.7167,lng:8.8833},
+{r:"AEP",c:"T5KA2",col:"PIEVE DE SAMPIERO",com:"PIEVE DE SAMPIERO",n:"Synoptique AEP Pieve de Sampiero T5KA2",url:"https://drive.google.com/file/d/1NpHdHyoslYbIbW9W9qU9tGaRd6IO4hUw/view",d:"Feb 2026",lat:42.0167,lng:9.1},
+{r:"EU",c:"XK821",col:"BASTELICACCIA",com:"BASTELICACCIA",n:"synoptique EU - BASTELICACCIA XK821",url:"https://drive.google.com/file/d/1x8kNv0Vy4CdQTSWamtNFE2uR1meqR4e7/view",d:"May 2025",lat:41.8667,lng:8.7833},
+{r:"EU",c:"XK131",col:"SIVOM VICO-COGGIA",com:"SIVOM VICO-COGGIA",n:"synoptique EU - VICO- COGGIA XK119",url:"https://drive.google.com/file/d/10GYh28iWVvFniVlW92r9I4pmuOYxJHNL/view",d:"Feb 2026",lat:42.1667,lng:8.8},
+{r:"EU",c:"XK621",col:"SIVOM RIVE SUD",com:"SIVOM RIVE SUD",n:"Schéma DO Rive Sud 2025",url:"https://drive.google.com/file/d/1FbKK9oAIPTZC8aXO2h3IhWZmIAYJzScF/view",d:"Mar 2025",lat:41.75,lng:8.9},
+{r:"EU",c:"XK621",col:"SIVOM RIVE SUD",com:"SIVOM RIVE SUD",n:"Synoptique EU - SIVOM RIVE SUD XK621 2025",url:"https://drive.google.com/file/d/1D9psm4ygQ04t-XFcamRzsqwcBOSXZFcZ/view",d:"Feb 2025",lat:41.75,lng:8.9},
+{r:"EU",c:"XK011",col:"CAPA",com:"SARROLA CARCOPINO",n:"Synoptique EU CAPA - XK011- SARROLA CARCOPINO",url:"https://drive.google.com/file/d/1otB2Hyva75ALiu0PuNkg16nREt414Sg4/view",d:"Mar 2026",lat:41.95,lng:8.6667},
+{r:"EU",c:"XK011",col:"CAPA",com:"VALLE DI MEZZANA",n:"Synoptique EU CAPA - XK011- VALLE DI MEZZANA",url:"https://drive.google.com/file/d/1g9y5mwkIRJO_8KOKNQYjlRzW_AtvO56D/view",d:"Mar 2026",lat:41.9667,lng:8.6833},
+{r:"EU",c:"XK011",col:"CAPA",com:"VILLANOVA",n:"Synoptique EU CAPA - XK011 - VILLANOVA",url:"https://drive.google.com/file/d/1ZzL0sRBVcS2Mh4QeoMR4E0kguKDWqm-t/view",d:"Mar 2026",lat:41.9167,lng:8.7},
+{r:"EU",c:"XK011",col:"CAPA",com:"TAVACO",n:"Synoptique EU CAPA - XK011- TAVACO",url:"https://drive.google.com/file/d/1y2zSy4H7dgBRrnh-xSsxN0DQzwIvzmDS/view",d:"Mar 2026",lat:41.9667,lng:8.7333},
+{r:"EU",c:"XK011",col:"CAPA",com:"APPIETTO",n:"Synoptique EU CAPA - XK011- APPIETTO",url:"https://drive.google.com/file/d/1WCbJl9GYck4yya4sDa9_ec0KDRMa5nS3/view",d:"Mar 2026",lat:41.9856,lng:8.6897},
+{r:"EU",c:"XK011",col:"CAPA",com:"CUTTOLI",n:"Synoptique EU CAPA - XK011- CUTTOLI",url:"https://drive.google.com/file/d/1NgWv798Q-TkxkgI56Y7-0s5HwX6UepnF/view",d:"Mar 2026",lat:41.9253,lng:8.7814},
+{r:"EU",c:"XK011",col:"CAPA",com:"PERI",n:"Synoptique EU CAPA - XK011- PERI",url:"https://drive.google.com/file/d/1MdMgvUmURlHmWCsWcWTsrvjofa3vaS6w/view",d:"Mar 2026",lat:41.9333,lng:8.7167},
+{r:"EU",c:"XK011",col:"CAPA",com:"CAPA",n:"Synoptique EU CAPA - XK011- secteur SANGUINAIRES",url:"https://drive.google.com/file/d/1N3t_YosNS7QDJYNqF53hGqmi2oH8STGg/view",d:"Mar 2026",lat:41.9192,lng:8.7386},
+{r:"EU",c:"XK011",col:"CAPA",com:"CAPA",n:"Synoptique EU CAPA - XK011- secteur CAMPO",url:"https://drive.google.com/file/d/1ifo-zOKriFT4UesSkkqTSRYwYvzF2GHs/view",d:"Mar 2026",lat:41.9192,lng:8.7386},
+{r:"EU",c:"XK121",col:"OTA-PORTO",com:"OTA-PORTO",n:"Synoptique EU OTA-PORTO XK121",url:"https://drive.google.com/file/d/11UaNRlWDocTtIbhqVspkgcqoSoFuMqG5/view",d:"Feb 2026",lat:42.25,lng:8.6833},
+{r:"EU",c:"XK581",col:"PIEVE DE L\'ORNANO",com:"PIEVE DE L\'ORNANO",n:"Synoptique EU - SERRA DI FERRO XK581",url:"https://drive.google.com/file/d/1bz1zwUJHwk-F6T1iNGD9X0P28_q0rGF1/view",d:"Mar 2026",lat:41.9192,lng:8.7386},
+{r:"EU",c:"XK143",col:"CARGESE",com:"CARGESE",n:"Synoptique EU CAREGSE XK143",url:"https://drive.google.com/file/d/1y1Q412aZfrdBIHIQRSPe6b78bQivLLZZ/view",d:"Feb 2026",lat:42.1333,lng:8.5833}];
+var aR="all",aC="all",aQ="",curTab="list",mapInit=false,leafMap=null;
+function switchTab(t){
+  curTab=t;
+  document.getElementById("tab-list").className=t==="list"?"tab on":"tab";
+  document.getElementById("tab-map").className=t==="map"?"tab on":"tab";
+  document.getElementById("view-list").style.display=t==="list"?"flex":"none";
+  document.getElementById("view-map").style.display=t==="map"?"flex":"none";
+  document.getElementById("filters-bar").style.display=t==="list"?"flex":"none";
+  document.getElementById("RB").style.display="none";
+  if(t==="map"&&!mapInit){initMap();mapInit=true;}
+  else if(t==="map"&&leafMap){setTimeout(function(){leafMap.invalidateSize();},100);}
+}
+function initMap(){
+  leafMap=L.map("map",{center:[41.92,8.74],zoom:9});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:18}).addTo(leafMap);
+  var byCoord={};
+  DATA.forEach(function(d){
+    var key=d.lat.toFixed(4)+","+d.lng.toFixed(4);
+    if(!byCoord[key])byCoord[key]={lat:d.lat,lng:d.lng,docs:[]};
+    byCoord[key].docs.push(d);
+  });
+  Object.values(byCoord).forEach(function(pt){
+    var hasAEP=pt.docs.some(function(d){return d.r==="AEP";});
+    var hasEU=pt.docs.some(function(d){return d.r==="EU";});
+    var col=hasAEP&&hasEU?"#9B59B6":hasAEP?"#1E88C8":"#1DB87F";
+    var ico=L.divIcon({className:"",html:'<div style="width:14px;height:14px;border-radius:50%;background:'+col+';border:2px solid rgba(255,255,255,0.8);box-shadow:0 2px 6px rgba(0,0,0,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+    var popHtml='<div class="pop-title">'+ pt.docs[0].com +'</div><div class="pop-docs">';
+    pt.docs.forEach(function(d){
+      popHtml+='<a class="pop-link '+d.r.toLowerCase()+'" href="'+d.url+'" target="_blank"><span class="pop-badge '+d.r.toLowerCase()+'">'+d.r+'</span>'+d.n+'</a>';
+    });
+    popHtml+='</div>';
+    L.marker([pt.lat,pt.lng],{icon:ico}).addTo(leafMap).bindPopup(popHtml,{maxWidth:320,minWidth:240});
+  });
+  setTimeout(function(){leafMap.invalidateSize();},200);
+}
+function buildChips(){
+  var b=document.getElementById("FC");
+  b.innerHTML='<button class="chip aa" data-c="all">Tous</button>';
+  var s={};
+  DATA.forEach(function(d){if(!s[d.c]){s[d.c]=1;var btn=document.createElement("button");btn.className="chip";btn.setAttribute("data-c",d.c);btn.textContent=d.c;b.appendChild(btn);}});
+  b.addEventListener("click",function(e){var t=e.target.closest("[data-c]");if(!t)return;aC=t.getAttribute("data-c");b.querySelectorAll(".chip").forEach(function(c){c.className="chip";});t.className="chip aa";render();});
+}
+document.getElementById("FR").addEventListener("click",function(e){var t=e.target.closest("[data-r]");if(!t)return;aR=t.getAttribute("data-r");document.querySelectorAll("[data-r]").forEach(function(c){c.className="chip";if(c.getAttribute("data-r")===aR)c.className=aR==="AEP"?"chip ab":aR==="EU"?"chip ae":"chip aa";});render();});
+document.getElementById("SI").addEventListener("input",function(e){aQ=e.target.value.trim().toLowerCase();render();});
+function filt(){return DATA.filter(function(d){if(aR!=="all"&&d.r!==aR)return false;if(aC!=="all"&&d.c!==aC)return false;if(aQ){var h=[d.n,d.col,d.com,d.c].join(" ").toLowerCase();if(h.indexOf(aQ)===-1)return false;}return true;});}
+function hl(t){if(!aQ)return t;var re=new RegExp("("+aQ.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");return t.replace(re,"<mark>$1</mark>");}
+function render(){
+  var items=filt();var mc=document.getElementById("MC");var rb=document.getElementById("RB");
+  if(aQ||aC!=="all"){rb.className="rb on";rb.innerHTML="<b>"+items.length+"</b> synoptique"+(items.length!==1?"s":"")+" trouvé"+(items.length!==1?"s":"");}else{rb.className="rb";}
+  document.getElementById("sD").textContent=items.length;
+  document.getElementById("sC").textContent=Object.keys(items.reduce(function(a,d){a[d.c]=1;return a;},{})).length;
+  if(!items.length){mc.innerHTML='<div class="em"><div class="ei">🔍</div><h3>Aucun résultat</h3><p>Essayez un autre terme.</p></div>';return;}
+  var grp={};
+  items.forEach(function(d){if(!grp[d.r])grp[d.r]={};if(!grp[d.r][d.c])grp[d.r][d.c]={col:d.col,docs:[]};grp[d.r][d.c].docs.push(d);});
+  var html="";
+  ["AEP","EU"].forEach(function(R){
+    if(!grp[R])return;
+    var tot=Object.values(grp[R]).reduce(function(a,x){return a+x.docs.length;},0);
+    html+='<div class="ns"><div class="sh"><span class="sb '+R.toLowerCase()+'">'+R+'</span><span class="st">'+(R==="AEP"?"Alimentation en Eau Potable":"Eaux Usées")+'</span><span class="sc">'+tot+' synoptique'+(tot>1?"s":"")+'</span></div>';
+    Object.keys(grp[R]).forEach(function(C){
+      var col=grp[R][C].col;var docs=grp[R][C].docs;var id="g-"+R+"-"+C;
+      html+='<div class="cg" id="'+id+'"><div class="ch" onclick="tog(\''+ id +'\')">'+'<span class="cc">'+hl(C)+'</span><span class="cn">'+hl(col)+'</span><span class="nb">'+docs.length+' doc'+(docs.length>1?"s":"")+'</span><span class="cv">▼</span></div><div class="dg">';
+      docs.forEach(function(d){html+='<div class="dc"><div class="dt"><div class="di '+d.r.toLowerCase()+'">'+(d.r==="AEP"?"💧":"🚰")+'</div><span class="dn">'+hl(d.n)+'</span></div><div class="dm"><span class="dco '+d.r.toLowerCase()+'">'+hl(d.com)+'</span><span class="dd">'+d.d+'</span></div><div class="da"><a class="db '+d.r.toLowerCase()+'" href="'+d.url+'" target="_blank">📂 Ouvrir dans Drive</a></div></div>';});
+      html+='</div></div>';
+    });
+    html+='</div>';
+  });
+  mc.innerHTML=html;
+}
+function tog(id){document.getElementById(id).classList.toggle("col");}
+function exportPDF(){
+  var btn=document.querySelector(".btn-export");
+  btn.textContent="⏳ Génération...";
+  btn.disabled=true;
+  setTimeout(function(){
+    try{
+      var jsPDF=window.jspdf.jsPDF;
+      var doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a3"});
+      var W=doc.internal.pageSize.getWidth();
+      var today=new Date().toLocaleDateString("fr-FR");
+      doc.setFillColor(26,60,107);doc.rect(0,0,W,22,'F');
+      doc.setTextColor(255,255,255);doc.setFontSize(18);doc.setFont("helvetica","bold");
+      doc.text("SOMMAIRE DES SYNOPTIQUES AEP & EU",W/2,13,{align:"center"});
+      doc.setFontSize(9);doc.setFont("helvetica","normal");doc.setTextColor(180,210,240);
+      doc.text("Mise à jour 2026 — Généré le "+today+" depuis le portail",W/2,19,{align:"center"});
+      var y=30;
+      var hdrs=[["Réseau","N° Contrat","Collectivité / Syndicat","Synoptique","Commune","Date MAJ"]];
+      var rows=[];
+      DATA.forEach(function(d){rows.push([d.r,d.c,d.col,d.n,d.com,d.d]);});
+      doc.autoTable({
+        head:hdrs,body:rows,startY:y,
+        styles:{fontSize:8,cellPadding:2.5,font:"helvetica"},
+        headStyles:{fillColor:[26,60,107],textColor:255,fontStyle:"bold"},
+        alternateRowStyles:{fillColor:[240,248,255]},
+        columnStyles:{0:{cellWidth:18,fontStyle:"bold"},1:{cellWidth:22},2:{cellWidth:52},3:{cellWidth:110},4:{cellWidth:45},5:{cellWidth:22}},
+        didParseCell:function(d){if(d.section==="body"&&d.column.index===0){d.cell.styles.fillColor=d.cell.raw==="AEP"?[30,136,200]:[29,184,127];d.cell.styles.textColor=255;d.cell.styles.fontStyle="bold";}},
+        margin:{left:10,right:10}
+      });
+      doc.save("Sommaire-Synoptiques-AEP-EU-"+today.replace(/\//g,"-")+".pdf");
+    }catch(e){
+      alert("Erreur : jsPDF non chargé. Vérifiez votre connexion internet.");
+      console.error(e);
+    }
+    btn.innerHTML="📄 <span>Exporter le sommaire</span>";
+    btn.disabled=false;
+  },100);
+}
+var s1=document.createElement("script");s1.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";document.head.appendChild(s1);
+buildChips();render();
+</script>
+</body>
+</html>

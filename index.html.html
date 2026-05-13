@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portail CEOC — Kyrnolia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F0F4F8;
+  --bg2: #E4EBF2;
+  --surface: #FFFFFF;
+  --surface2: #F7FAFC;
+  --border: rgba(10,60,110,0.10);
+  --aep: #0A5C8A;
+  --aep-m: #1E88C8;
+  --aep-l: #E3F2FB;
+  --eu: #0B6E4F;
+  --eu-m: #1DB87F;
+  --accent: #E85D04;
+  --accent2: #FF7B2C;
+  --dark: #0D1F35;
+  --dark2: #1A3352;
+  --text: #1A2E45;
+  --text2: #5A7A96;
+  --text3: #8AAABE;
+  --fn: 'DM Sans', sans-serif;
+  --fm: 'DM Mono', monospace;
+  --fd: 'Playfair Display', serif;
+  --r: 16px;
+  --shadow: 0 2px 16px rgba(10,60,110,0.08);
+  --shadow-lg: 0 8px 40px rgba(10,60,110,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--fn);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BG PATTERN ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 600px at 10% 20%, rgba(30,136,200,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 500px at 90% 80%, rgba(29,184,127,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 60% 10%, rgba(232,93,4,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2.5rem;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hlogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.hlogo-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--aep), var(--eu-m));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(10,92,138,0.25);
+}
+
+.hlogo-text {
+  font-family: var(--fn);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--dark);
+  line-height: 1.2;
+}
+.hlogo-text span {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+}
+
+.hdate {
+  margin-left: auto;
+  font-family: var(--fm);
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.hbtn-chat {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 18px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--fn);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(232,93,4,0.3);
+}
+.hbtn-chat:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,93,4,0.4); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 2.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--aep-l);
+  border: 1px solid rgba(30,136,200,0.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aep);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--fd);
+  font-size: clamp(32px, 5vw, 52px);
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  max-width: 700px;
+}
+
+.hero-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--aep-m), var(--eu-m));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-val {
+  font-family: var(--fm);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--aep-m);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 0.5px;
+}
+
+/* ── GRID ── */
+.grid-section {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 2.5rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--aep-m));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(10,92,138,0.15);
+}
+
+.card:hover::before { transform: scaleX(1); }
+
+.card-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card-badge {
+  font-family: var(--fm);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--card-color, var(--aep-m));
+  transition: gap 0.2s;
+}
+
+.card:hover .card-action { gap: 10px; }
+
+/* Card variants */
+.card-nomad { --card-accent: #1E88C8; --card-color: #1E88C8; }
+.card-nomad .card-icon-wrap { background: #E3F2FB; }
+
+.card-notebook { --card-accent: #7C3AED; --card-color: #7C3AED; }
+.card-notebook .card-icon-wrap { background: #EDE9FE; }
+
+.card-forms { --card-accent: #E85D04; --card-color: #E85D04; }
+.card-forms .card-icon-wrap { background: #FFF0E6; }
+
+.card-synoptiques { --card-accent: #0B6E4F; --card-color: #0B6E4F; }
+.card-synoptiques .card-icon-wrap { background: #E3F5EE; }
+
+.card-chatbot { --card-accent: #0D9488; --card-color: #0D9488; }
+.card-chatbot .card-icon-wrap { background: #CCFBF1; }
+.card-chatbot { grid-column: span 2; flex-direction: row; align-items: center; }
+.card-chatbot .card-body { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.card-contact { --card-accent: #64748B; --card-color: #64748B; }
+.card-contact .card-icon-wrap { background: #F1F5F9; }
+
+/* chatbot preview */
+.chat-preview {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.cp-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.4;
+}
+.cp-msg + .cp-msg { margin-top: 6px; }
+.cp-avatar {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.cp-avatar.bot { background: #CCFBF1; }
+.cp-avatar.user { background: #E3F2FB; }
+.cp-bubble { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+
+/* ── CHATBOT MODAL ── */
+.chat-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(13,31,53,0.6);
+  z-index: 1000;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2rem;
+  backdrop-filter: blur(4px);
+}
+.chat-overlay.open { display: flex; }
+
+.chat-panel {
+  background: var(--surface);
+  border-radius: 20px;
+  width: 420px;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(13,31,53,0.3);
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-head {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #0D9488, #0B6E4F);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.chat-head-ico {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content:center;
+  font-size: 20px;
+}
+
+.chat-head-info { flex: 1; }
+.chat-head-info h3 { font-size: 15px; font-weight: 700; color: #fff; }
+.chat-head-info p { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+.chat-close {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.15);
+  border: none; border-radius: 8px;
+  color: #fff; cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.chat-close:hover { background: rgba(255,255,255,0.25); }
+
+/* FAQ chips */
+.chat-faq {
+  padding: 14px 16px 8px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.faq-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.faq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.faq-chip {
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--fn);
+}
+.faq-chip:hover {
+  background: #CCFBF1;
+  border-color: #0D9488;
+  color: #0D9488;
+}
+
+/* Messages */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  max-width: 90%;
+  animation: msgIn 0.2s ease;
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+.msg-av {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.msg-av.bot { background: #CCFBF1; }
+.msg-av.user { background: #E3F2FB; }
+
+.msg-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.msg.bot .msg-bubble {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.msg.user .msg-bubble {
+  background: #0D9488;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-bubble a { color: var(--aep-m); text-decoration: underline; }
+.msg.user .msg-bubble a { color: #CCFBF1; }
+
+.typing { display: flex; gap: 4px; align-items: center; padding: 6px 4px; }
+.typing span {
+  width: 7px; height: 7px;
+  background: var(--text3);
+  border-radius: 50%;
+  animation: bounce 1.2s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%,60%,100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+/* Input */
+.chat-input-wrap {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--fn);
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  height: 42px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.chat-input::placeholder { color: var(--text3); }
+.chat-input:focus { border-color: #0D9488; }
+
+.chat-send {
+  width: 42px; height: 42px;
+  background: #0D9488;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.chat-send:hover { background: #0B7A6E; transform: scale(1.05); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  background: var(--dark);
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.footer-logo-mark {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--aep), var(--eu-m));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.footer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+.footer-name span {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.footer-link:hover { color: rgba(255,255,255,0.8); }
+
+.footer-copy {
+  width: 100%;
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  font-family: var(--fm);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card-chatbot { grid-column: span 2; flex-direction: column; }
+  .chat-preview { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  header { padding: 0 1.25rem; }
+  .hero, .grid-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .grid { grid-template-columns: 1fr; }
+  .card-chatbot { grid-column: span 1; }
+  .hero-stats { gap: 1.25rem; }
+  .chat-panel { width: 100%; border-radius: 20px 20px 0 0; }
+  .chat-overlay { padding: 0; align-items: flex-end; }
+  .hdate { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="hlogo" href="#">
+    <div class="hlogo-mark">💧</div>
+    <div class="hlogo-text">CEOC — Kyrnolia <span>Portail des outils métier</span></div>
+  </a>
+  <div class="hdate" id="dateNow"></div>
+  <button class="hbtn-chat" onclick="openChat()">💬 Assistant réseau</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🌊 Réseaux AEP &amp; EU — Corse</div>
+  <h1 class="hero-title">Vos outils,<br><em>en un seul endroit.</em></h1>
+  <p class="hero-sub">Accédez rapidement à tous les outils de la CEOC — gestion patrimoniale, synoptiques, demandes d'intervention et assistance réseau.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">24</span><span class="stat-label">Contrats actifs</span></div>
+    <div class="stat"><span class="stat-val">58</span><span class="stat-label">Synoptiques AEP/EU</span></div>
+    <div class="stat"><span class="stat-val">2026</span><span class="stat-label">Mise à jour</span></div>
+  </div>
+</section>
+
+<!-- GRID -->
+<section class="grid-section">
+  <div class="section-label">Accès rapide</div>
+  <div class="grid">
+
+    <!-- NOMAD -->
+    <a class="card card-nomad" href="https://nomad.eau.veolia.fr/home" target="_blank">
+      <div class="card-top">
+        <div class="card-icon-wrap">📱</div>
+        <span class="card-badge" style="background:#E3F2FB;color:#0A5C8A;">Application</span>
+      </div>
+      <div>
+        <div class="card-title">NOMAD</div>
+        <div class="card-desc">Application terrain de gestion des interventions et du patrimoine réseau en mobilité.</div>
+      </div>
+      <div class="card-action">Accéder à NOMAD →</div>
+    </a>
+
+    <!-- NOTEBOOK -->
+    <a class="card card-notebook" href="https://notebooklm.google.com/notebook/d86d46ff-cb31-4644-8035-cff8c731084a?pli=1" target="_blank">
+      <div class="card-top">
+        <div class="card-icon-wrap">🧠</div>
+        <span class="card-badge" style="background:#EDE9FE;color:#7C3AED;">IA Patrimoniale</span>
+      </div>
+      <div>
+        <div class="card-title">Assistant Patrimoine</div>
+        <div class="card-desc">Posez vos questions sur les ouvrages, canalisations AEP et EU. Réponses instantanées depuis vos données.</div>
+      </div>
+      <div class="card-action">Interroger le Notebook →</div>
+    </a>
+
+    <!-- FORMS -->
+    <a class="card card-forms" href="https://docs.google.com/forms/d/e/1FAIpQLSdV68tOn3q6f8Gwc2SfCZRIsNHoJZYw1eNcjQ6pLw8k4kCpQw/viewform" target="_blank">
+      <div class="card-top">
+        <div class="card-icon-wrap">📋</div>
+        <span class="card-badge" style="background:#FFF0E6;color:#E85D04;">Formulaire</span>
+      </div>
+      <div>
+        <div class="card-title">Demande d'intervention</div>
+        <div class="card-desc">Déposez une demande d'intervention réseau. Suivi automatisé et notification par mail à la clôture.</div>
+      </div>
+      <div class="card-action">Faire une demande →</div>
+    </a>
+
+    <!-- SYNOPTIQUES -->
+    <a class="card card-synoptiques" href="https://drive.google.com/file/d/1v8Ij56nKlxVVvKaRd7T9uHrCSTyHObap/preview"  target="_blank">
+      <div class="card-top">
+        <div class="card-icon-wrap">🗺️</div>
+        <span class="card-badge" style="background:#E3F5EE;color:#0B6E4F;">PDF • Drive</span>
+      </div>
+      <div>
+        <div class="card-title">Synoptiques AEP &amp; EU</div>
+        <div class="card-desc">Consultez les 58 synoptiques mis à jour en 2026 — recherche par commune, contrat, collectivité.</div>
+      </div>
+      <div class="card-action">Consulter les synoptiques →</div>
+    </a>
+
+    <!-- CHATBOT -->
+    <div class="card card-chatbot" onclick="openChat()" style="cursor:pointer;">
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon-wrap">🤖</div>
+          <span class="card-badge" style="background:#CCFBF1;color:#0D9488;">Assistant IA</span>
+        </div>
+        <div>
+          <div class="card-title">Assistant réseau</div>
+          <div class="card-desc">Coupures, procédures, contacts, protocoles d'intervention — posez votre question, obtenez une réponse instantanée.</div>
+        </div>
+        <div class="card-action" style="--card-color:#0D9488;">Démarrer une conversation →</div>
+      </div>
+      <div class="chat-preview">
+        <div class="cp-msg">
+          <div class="cp-avatar bot">🤖</div>
+          <div class="cp-bubble">Bonjour ! Quelle est votre question sur le réseau ?</div>
+        </div>
+        <div class="cp-msg" style="flex-direction:row-reverse;">
+          <div class="cp-avatar user">👤</div>
+          <div class="cp-bubble">Procédure coupure AEP ?</div>
+        </div>
+        <div class="cp-msg">
+          <div class="cp-avatar bot">🤖</div>
+          <div class="cp-bubble">Voici les étapes à suivre...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card card-contact">
+      <div class="card-top">
+        <div class="card-icon-wrap">📞</div>
+        <span class="card-badge" style="background:#F1F5F9;color:#64748B;">Support</span>
+      </div>
+      <div>
+        <div class="card-title">Contact &amp; Aide</div>
+        <div class="card-desc">Une question sur un outil ou un accès ? Contactez le référent SIG ou l'équipe CEOC.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        <a href="mailto:pascal.biancamaria@veolia.com" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);text-decoration:none;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;transition:all .15s;" onmouseover="this.style.borderColor='#64748B'" onmouseout="this.style.borderColor='var(--border)'">
+          ✉️ <span>Envoyer un mail</span>
+        </a>
+        <a href="tel:0618855757" target="_blank" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);text-decoration:none;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;transition:all .15s;" onmouseover="this.style.borderColor='#64748B'" onmouseout="this.style.borderColor='var(--border)'">
+          📞 <span>06 18 85 57 57</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-mark">💧</div>
+    <div class="footer-name">CEOC — Kyrnolia <span>Veolia Eau • Corse</span></div>
+  </div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://drive.google.com/file/d/1v8Ij56nKlxVVvKaRd7T9uHrCSTyHObap/preview"  target="_blank">Synoptiques</a>
+    <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdV68tOn3q6f8Gwc2SfCZRIsNHoJZYw1eNcjQ6pLw8k4kCpQw/viewform" target="_blank">Demande d'intervention</a>
+    <a class="footer-link" href="https://notebooklm.google.com/notebook/d86d46ff-cb31-4644-8035-cff8c731084a?pli=1" target="_blank">Assistant patrimoine</a>
+    <a class="footer-link" href="mailto:pascal.biancamaria@veolia.com">Contact</a>
+  </div>
+  <div class="footer-copy">Portail CEOC — Mise à jour 2026 • Usage interne</div>
+</footer>
+
+<!-- CHATBOT MODAL -->
+<div class="chat-overlay" id="chatOverlay">
+  <div class="chat-panel">
+    <div class="chat-head">
+      <div class="chat-head-ico">🤖</div>
+      <div class="chat-head-info">
+        <h3>Assistant réseau CEOC</h3>
+        <p>FAQ • Procédures • Contacts</p>
+      </div>
+      <button class="chat-close" onclick="closeChat()">✕</button>
+    </div>
+
+    <div class="chat-faq">
+      <div class="faq-label">Questions fréquentes</div>
+      <div class="faq-chips">
+        <button class="faq-chip" onclick="sendFAQ(this)">🚰 Procédure coupure AEP</button>
+        <button class="faq-chip" onclick="sendFAQ(this)">🚨 Signaler une fuite</button>
+        <button class="faq-chip" onclick="sendFAQ(this)">📞 Astreinte nuit/WE</button>
+        <button class="faq-chip" onclick="sendFAQ(this)">🔧 Remise en service</button>
+        <button class="faq-chip" onclick="sendFAQ(this)">💧 Qualité de l'eau</button>
+        <button class="faq-chip" onclick="sendFAQ(this)">📋 Demande d'intervention</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        <div class="msg-av bot">🤖</div>
+        <div class="msg-bubble">Bonjour ! Je suis l'assistant réseau de la CEOC. Je peux répondre à vos questions sur les procédures, coupures, contacts d'astreinte et interventions. Comment puis-je vous aider ?</div>
+      </div>
+    </div>
+
+    <div class="chat-input-wrap">
+      <textarea class="chat-input" id="chatInput" placeholder="Votre question…" rows="1" onkeydown="handleKey(event)"></textarea>
+      <button class="chat-send" onclick="sendMsg()">↑</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Date ──────────────────────────────────────────────────────────────
+document.getElementById('dateNow').textContent = new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+// ── Chat ──────────────────────────────────────────────────────────────
+function openChat() {
+  document.getElementById('chatOverlay').classList.add('open');
+  document.getElementById('chatInput').focus();
+}
+
+function closeChat() {
+  document.getElementById('chatOverlay').classList.remove('open');
+}
+
+document.getElementById('chatOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeChat();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeChat();
+});
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+
+function sendFAQ(btn) { sendMsg(btn.textContent); }
+
+function addMsg(text, who) {
+  var msgs = document.getElementById('chatMessages');
+  var div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = '<div class="msg-av ' + who + '">' + (who === 'bot' ? '🤖' : '👤') + '</div>'
+    + '<div class="msg-bubble">' + text + '</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addTyping() {
+  var msgs = document.getElementById('chatMessages');
+  var div = document.createElement('div');
+  div.className = 'msg bot'; div.id = 'typing-indicator';
+  div.innerHTML = '<div class="msg-av bot">🤖</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  var t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+// ── FAQ Knowledge base ────────────────────────────────────────────────
+var KB = [
+  {
+    k: ['coupure','couper','fermer','isoler','sectionnement','arrêt','aep'],
+    r: '🚰 <b>Procédure de coupure AEP</b><br><br>1. Identifier la vanne de sectionnement sur NOMAD ou le synoptique de la commune<br>2. Prévenir le responsable d\'exploitation et noter l\'heure<br>3. Informer les abonnés concernés (délai min. 24h sauf urgence)<br>4. Fermer progressivement la vanne — ne jamais couper brusquement<br>5. Vérifier la pression aval à zéro avant intervention<br>6. Consigner l\'intervention dans NOMAD<br><br>⚠️ Pour toute coupure >4h ou >50 abonnés : validation du chef d\'exploitation obligatoire.'
+  },
+  {
+    k: ['fuite','signaler','signalement','rupture','éclatement','casse'],
+    r: '🚨 <b>Signalement d\'une fuite</b><br><br>1. Localiser précisément la fuite (adresse, coordonnées GPS si possible)<br>2. Évaluer le débit et le risque (voirie, habitation, risque électrique)<br>3. Créer une demande d\'intervention via le <a href="https://docs.google.com/forms/d/e/1FAIpQLSdV68tOn3q6f8Gwc2SfCZRIsNHoJZYw1eNcjQ6pLw8k4kCpQw/viewform" target="_blank">formulaire en ligne</a><br>4. En urgence hors heures ouvrées : contacter l\'astreinte au numéro ci-dessous<br>5. Sécuriser la zone si nécessaire (signalisation, balisage)<br><br>📞 Astreinte urgence : <b>—</b>'
+  },
+  {
+    k: ['astreinte','nuit','week-end','we','weekend','urgence','hors heures','permanence'],
+    r: '📞 <b>Contacts astreinte</b><br><br><b>Astreinte exploitation :</b> —<br><b>Responsable exploitation :</b> Pascal Biancamaria<br><b>Astreinte travaux :</b> —<br><br>Disponible 24h/24 — 7j/7 pour les urgences réseau (fuites importantes, coupures non prévues, contamination).<br><br>⚠️ Pour les demandes non urgentes, utilisez le <a href="https://docs.google.com/forms/d/e/1FAIpQLSdV68tOn3q6f8Gwc2SfCZRIsNHoJZYw1eNcjQ6pLw8k4kCpQw/viewform" target="_blank">formulaire d\'intervention</a>.'
+  },
+  {
+    k: ['remise en service','remettre','rouvrir','rétablir','retablir','réalimentation'],
+    r: '🔧 <b>Remise en service après coupure</b><br><br>1. Vérifier que l\'intervention est terminée et le réseau étanche<br>2. Ouvrir progressivement la vanne de sectionnement (1/4 de tour toutes les 30 sec)<br>3. Purger les robinets chez les abonnés les plus proches<br>4. Vérifier la pression et l\'absence de trouble<br>5. Effectuer une purge réseau si coupure > 6h<br>6. Clôturer l\'intervention dans NOMAD<br><br>En cas de doute sur la qualité de l\'eau après remise en service, contacter le laboratoire.'
+  },
+  {
+    k: ['qualité','eau','turbidité','couleur','odeur','goût','contamination','analyse'],
+    r: '💧 <b>Qualité de l\'eau — procédure</b><br><br>En cas de signalement de qualité dégradée :<br><br>1. Ne pas consommer l\'eau concernée<br>2. Prélever un échantillon (flacon stérile) si possible<br>3. Contacter immédiatement le responsable exploitation<br>4. Remonter l\'information à l\'ARS si nécessaire<br>5. Mettre en place une information abonnés si nécessaire<br><br>📊 Résultats analyses disponibles sur demande auprès du laboratoire agréé CEOC.'
+  },
+  {
+    k: ['intervention','demande','formulaire','forms','créer','nouveau','ticket'],
+    r: '📋 <b>Créer une demande d\'intervention</b><br><br>Utilisez le <a href="https://docs.google.com/forms/d/e/1FAIpQLSdV68tOn3q6f8Gwc2SfCZRIsNHoJZYw1eNcjQ6pLw8k4kCpQw/viewform" target="_blank">formulaire de demande d\'intervention</a> pour toute sollicitation :<br><br>• Interventions sur ouvrages AEP/EU<br>• Travaux réseau planifiés<br>• Contrôles et inspections<br>• Demandes urgentes (avec critère d\'urgence)<br><br>Vous serez notifié par mail à la clôture de l\'intervention. Suivi en temps réel possible via le tableau de bord.'
+  },
+  {
+    k: ['synoptique','plan','schéma','schema','carte','commune','réseau','reseau'],
+    r: '🗺️ <b>Consulter les synoptiques</b><br><br>Accédez au <a href="https://drive.google.com/file/d/1v8Ij56nKlxVVvKaRd7T9uHrCSTyHObap/preview"  target="_blank">portail des synoptiques AEP & EU</a> pour retrouver tous les schémas réseau par contrat et commune.<br><br>• 58 synoptiques mis à jour en 2026<br>• Recherche par commune, contrat ou collectivité<br>• Accès direct aux PDFs sur Google Drive<br>• Vue cartographique disponible'
+  },
+  {
+    k: ['patrimoine','ouvrage','vanne','canalisation','données','qgis','vigie','nomad'],
+    r: '🧠 <b>Données patrimoniales</b><br><br>Pour interroger la base patrimoine (ouvrages, canalisations, vannes) :<br><br>• <a href="https://notebooklm.google.com/notebook/d86d46ff-cb31-4644-8035-cff8c731084a?pli=1" target="_blank">Assistant Patrimoine (Notebook IA)</a> — questions en langage naturel<br>• NOMAD — consultation terrain en mobilité<br>• VIGIE/QGIS — cartographie complète au bureau<br><br>Les données AEP et EU couvrent l\'ensemble des contrats CEOC en Corse.'
+  }
+];
+
+function findAnswer(q) {
+  var ql = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  var best = null; var bestScore = 0;
+  KB.forEach(function(item) {
+    var score = 0;
+    item.k.forEach(function(kw) {
+      if (ql.indexOf(kw.normalize('NFD').replace(/[\u0300-\u036f]/g,'')) !== -1) score++;
+    });
+    if (score > bestScore) { bestScore = score; best = item; }
+  });
+  if (bestScore > 0) return best.r;
+  return '❓ Je n\'ai pas de réponse précise à cette question dans ma base de connaissances.<br><br>Pour obtenir de l\'aide :<br>• <a href="https://docs.google.com/forms/d/e/1FAIpQLSdV68tOn3q6f8Gwc2SfCZRIsNHoJZYw1eNcjQ6pLw8k4kCpQw/viewform" target="_blank">Créer une demande d\'intervention</a><br>• Contacter le référent SIG : <a href="mailto:pascal.biancamaria@veolia.com">pascal.biancamaria@veolia.com</a><br>• Astreinte urgence : —';
+}
+
+function sendMsg(preset) {
+  var input = document.getElementById('chatInput');
+  var text = preset || input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  // Clean FAQ chip emoji prefix
+  var clean = text.replace(/^[\u{1F300}-\u{1FFFF}]\s*/u, '').trim();
+  if (!clean) clean = text;
+
+  addMsg(clean, 'user');
+  addTyping();
+
+  setTimeout(function() {
+    removeTyping();
+    addMsg(findAnswer(clean), 'bot');
+  }, 600 + Math.random() * 400);
+}
+</script>
+</body>
+</html>
